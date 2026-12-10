@@ -1,38 +1,25 @@
-"""One Line, One Whole Story entry program.
+"""One Line, One Whole Story
 
-Saves a complete tiny story as a single line of text
-in the output folder the grader provides.
+Writes exactly one line (175 characters, limit 240) to /output/entry.txt as UTF-8.
 """
 
 import os
-from pathlib import Path
 
-STORY = (
-    "She sold her wedding ring to buy the bakery that fired her, hired "
-    "her ex as dishwasher, and on opening day handed him the first warm "
-    "croissant with a note: 'Now we both rise.'"
-)
-LIMIT = 240  # gate: at most 240 characters
+LINE = "She sold her wedding ring to buy the bakery that fired her, hired her ex as dishwasher, and on opening day handed him the first warm croissant with a note: 'Now we both rise.'"
+MAX_CHARS = 240
 
 
-def entry_text() -> str:
-    """Validate the story, then hand it back unchanged."""
-    text = STORY.strip()
-    if not text:
-        raise ValueError("entry must not be blank")
-    if len(text) > LIMIT:
-        raise ValueError(f"entry is {len(text)} chars, limit is {LIMIT}")
-    if "\n" in text:
-        raise ValueError("entry must stay on one line")
-    return text
+def build_entry() -> str:
+    assert 1 <= len(LINE) <= MAX_CHARS
+    return LINE
 
 
-def save(text: str) -> None:
-    """Write the entry where the harness looks for it."""
-    folder = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(text, encoding="utf-8")
+def main() -> None:
+    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(build_entry())
 
 
 if __name__ == "__main__":
-    save(entry_text())
+    main()
